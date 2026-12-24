@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY C-DRAMA ARCHIVE</title>
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--ink:#202938;--muted:#7b8492;--line:#e7eaf0;--navy:#24364b;--blue:#55799d;--soft:#edf2f7;--gold:#c7a76b;--green:#4d876b;--red:#b96b6b;--shadow:0 8px 28px rgba(28,42,60,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+aside{background:var(--navy);color:#fff;padding:28px 18px;display:flex;flex-direction:column;gap:28px}
+.brand{padding:4px 10px}.brand .eyebrow{font-size:10px;letter-spacing:2.4px;color:#c6d2df}.brand h1{font-size:21px;line-height:1.25;margin:9px 0 5px;letter-spacing:.3px}.brand p{margin:0;color:#c5d0dc;font-size:12px}
+nav{display:grid;gap:7px}nav button{border:0;background:transparent;color:#d8e1eb;text-align:left;padding:13px 14px;border-radius:10px;font-size:14px}nav button.active,nav button:hover{background:#344b64;color:#fff}
+.aside-note{margin-top:auto;border-top:1px solid #40536a;padding:16px 10px 0;color:#bac7d5;font-size:11px;line-height:1.7}
+main{padding:30px 38px 48px;max-width:1500px;width:100%;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}.page-kicker{font-size:11px;color:var(--blue);letter-spacing:1.7px;font-weight:700}.page-title{font-size:26px;margin:5px 0 0;letter-spacing:-.7px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:9px;font-size:12px}.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}.btn:hover{filter:brightness(.97)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:var(--shadow)}.stat .label{font-size:12px;color:var(--muted)}.stat .value{font-size:27px;font-weight:700;margin-top:7px;letter-spacing:-1px}.stat .sub{font-size:11px;color:var(--muted);margin-top:3px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:20px;margin-bottom:17px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-head h3{margin:0;font-size:15px}.hint{font-size:11px;color:var(--muted)}
+.filters{display:grid;grid-template-columns:minmax(220px,1.7fr) repeat(3,minmax(130px,1fr));gap:9px;margin-bottom:14px}
+input,select,textarea{border:1px solid #dfe4eb;background:#fff;border-radius:9px;padding:10px 11px;color:var(--ink);outline:none;width:100%;font-size:13px}
+input:focus,select:focus,textarea:focus{border-color:#829db9;box-shadow:0 0 0 3px rgba(85,121,157,.12)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
+table{width:100%;border-collapse:collapse;min-width:760px}th{background:#f7f8fa;color:#667181;font-size:11px;text-align:left;font-weight:650;padding:12px 13px;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:12px 13px;border-bottom:1px solid #eef0f3;font-size:12px;vertical-align:middle}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fafbfd}.title-cell{font-weight:650;color:#27384b}.muted{color:var(--muted)}
+.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:10px;background:#f0f2f5;color:#687383;white-space:nowrap}.pill.recommend{background:#eaf4ee;color:#3e795a}.pill.normal{background:#f2f3f5;color:#697383}.pill.nope{background:#faeeee;color:#a45d5d}.pill.modern{background:#edf3f9;color:#54799e}.pill.period{background:#f4eff8;color:#80689a}.rowbtn{border:0;background:transparent;color:#587b9d;font-size:11px;padding:4px 6px}
+.star-text{color:#c49332;letter-spacing:1px;white-space:nowrap}.star-picker{display:flex;gap:3px;align-items:center}.star-picker button{border:0;background:transparent;padding:0 2px;color:#d7dce3;font-size:25px;line-height:1.2}.star-picker button.on{color:#d5a33f}.star-caption{font-size:11px;color:var(--muted);min-height:15px}
+.rating-metric-note{font-size:11px;color:var(--muted);margin-top:10px}
+.empty{padding:38px;text-align:center;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.actor-search{display:grid;grid-template-columns:1fr auto;gap:9px;margin-bottom:16px}
+.actor-summary{display:flex;justify-content:space-between;align-items:center;margin:6px 0 13px}.actor-summary strong{font-size:18px}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.metric-list{display:grid;gap:12px}.metric-row{display:grid;grid-template-columns:90px 1fr 40px;align-items:center;gap:10px;font-size:12px}.bar{height:8px;border-radius:20px;background:#edf0f4;overflow:hidden}.bar span{display:block;height:100%;border-radius:20px;background:#819bb4}.metric-row b{text-align:right;font-size:12px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(18,29,43,.42);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}.modal{width:min(650px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:23px;box-shadow:0 20px 70px rgba(0,0,0,.2)}.modal h2{font-size:19px;margin:0 0 18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field label{font-size:11px;color:#697586;font-weight:650}.field.full{grid-column:1/-1}.modal-actions{display:flex;justify-content:space-between;gap:8px;margin-top:18px}.right-actions{display:flex;gap:8px}
+footer{font-size:10px;color:#929ba7;text-align:center;padding:18px;line-height:1.8}
+.creator{font-weight:700;letter-spacing:.08em;color:#55799d}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{padding:16px;gap:14px}.brand{padding:0 5px}.brand h1{font-size:18px}nav{grid-template-columns:repeat(3,1fr)}nav button{text-align:center;padding:10px 6px;font-size:12px}.aside-note{display:none}main{padding:22px 16px}.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.stats-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.topbar{align-items:flex-start;flex-direction:column}.page-title{font-size:22px}.stats{gap:8px}.stat{padding:13px}.stat .value{font-size:23px}.filters{grid-template-columns:1fr}.filters input{grid-column:auto}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:14px}}
+</style>
+
+<meta name="theme-color" content="#24364b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="중드 아카이브">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+</head>
+<body>
+<div class="shell">
+<aside>
+ <div class="brand"><div class="eyebrow">PERSONAL COLLECTION</div><h1>MY C-DRAMA<br>ARCHIVE</h1><p>나의 중드·영화 시청 기록</p></div>
+ <nav>
+  <button class="active" data-page="list">작품 목록</button>
+  <button data-page="actor">배우별 검색</button>
+  <button data-page="stats">데이터 통계</button>
+ </nav>
+ <div class="aside-note">이 아카이브는 이 PC의 브라우저에서 실행됩니다.<br>기록은 현재 브라우저에 저장됩니다.</div>
+</aside>
+<main>
+ <div class="topbar">
+  <div><div class="page-kicker">MY WATCH HISTORY</div><h2 class="page-title" id="pageTitle">작품 목록</h2></div>
+  <div class="top-actions">
+   <button class="btn" id="exportBtn">데이터 백업</button>
+   <button class="btn" id="importBtn">백업 불러오기</button>
+   <button class="btn primary" id="addBtn">＋ 작품 추가</button>
+   <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+  </div>
+ </div>
+
+ <section id="page-list">
+  <div class="stats" id="quickStats"></div>
+  <div class="panel">
+   <div class="panel-head"><h3>전체 시청 작품</h3><span class="hint" id="resultCount"></span></div>
+   <div class="filters">
+    <input id="listSearch" placeholder="작품명 또는 배우 이름 검색">
+    <select id="kindFilter"><option value="">전체 구분</option><option>드라마</option><option>영화</option></select>
+    <select id="eraFilter"><option value="">전체 시대</option><option>현대극</option><option>시대극</option><option>고장극</option></select>
+    <select id="ratingFilter"><option value="">전체 별점</option><option value="5">5점</option><option value="4.5">4.5점</option><option value="4">4점</option><option value="3.5">3.5점</option><option value="3">3점</option><option value="2.5">2.5점</option><option value="2">2점</option><option value="1.5">1.5점</option><option value="1">1점</option><option value="0.5">0.5점</option><option value="unrated">미평가</option></select>
+   </div>
+   <div class="table-wrap"><table><thead><tr><th>작품명</th><th>구분</th><th>시대</th><th>남주 배우</th><th>여주/기타 배우</th><th>별점</th><th>한줄평</th><th></th></tr></thead><tbody id="listBody"></tbody></table></div>
+  </div>
+ </section>
+
+ <section id="page-actor" class="hidden">
+  <div class="panel">
+   <div class="panel-head"><h3>배우별 출연 작품 찾기</h3><span class="hint">남주·여주/기타 배우 모두 검색</span></div>
+   <div class="actor-search"><input id="actorSearch" placeholder="예: 정백연"><button class="btn primary" id="actorSearchBtn">검색</button></div>
+   <div class="actor-summary"><strong id="actorName">배우 이름을 입력하세요</strong><span class="hint" id="actorCount"></span></div>
+   <div class="table-wrap"><table><thead><tr><th>작품명</th><th>구분</th><th>시대</th><th>배우 구분</th><th>별점</th><th>한줄평</th><th></th></tr></thead><tbody id="actorBody"></tbody></table></div>
+  </div>
+ </section>
+
+ <section id="page-stats" class="hidden">
+  <div class="stats" id="statCards"></div>
+  <div class="stats-grid">
+   <div class="panel"><div class="panel-head"><h3>작품 구분</h3><span class="hint">드라마 / 영화</span></div><div class="metric-list" id="kindMetrics"></div></div>
+   <div class="panel"><div class="panel-head"><h3>시대 구분</h3><span class="hint">현대극 / 시대극 / 고장극(선협 포함)</span></div><div class="metric-list" id="eraMetrics"></div></div>
+   <div class="panel"><div class="panel-head"><h3>재미 평가</h3><span class="hint">추천 / 보통 / 노잼</span></div><div class="metric-list" id="ratingMetrics"></div></div>
+   <div class="panel"><div class="panel-head"><h3>별점별 작품 목록</h3><span class="hint">별점을 선택하면 작품이 표시됩니다</span></div>
+    <select id="ratingListSelect"><option value="5">★★★★★ 5점</option><option value="4.5">★★★★½ 4.5점</option><option value="4">★★★★ 4점</option><option value="3.5">★★★½ 3.5점</option><option value="3">★★★ 3점</option><option value="2.5">★★½ 2.5점</option><option value="2">★★ 2점</option><option value="1.5">★½ 1.5점</option><option value="1">★ 1점</option><option value="0.5">½ 0.5점</option><option value="">미평가</option></select>
+    <div style="height:10px"></div><div class="table-wrap"><table style="min-width:0"><thead><tr><th>작품명</th><th>구분</th></tr></thead><tbody id="ratingListBody"></tbody></table></div>
+   </div>
+  </div>
+ </section>
+ <footer>MY C-DRAMA ARCHIVE · 나만의 중드 기록장<br><span class="creator">MADE BY @bluegooori</span> · 로컬 브라우저 저장 방식</footer>
+</main>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop hidden">
+ <div class="modal">
+  <h2 id="modalTitle">작품 추가</h2>
+  <div class="form-grid">
+   <div class="field full"><label>작품명 *</label><input id="fTitle" placeholder="작품 제목"></div>
+   <div class="field"><label>구분</label><select id="fKind"><option value="">선택 안 함</option><option>드라마</option><option>영화</option></select></div>
+   <div class="field"><label>시대 구분</label><select id="fEra"><option value="">선택 안 함</option><option>현대극</option><option>시대극</option><option>고장극</option></select></div>
+   <div class="field"><label>남주 배우</label><input id="fMale" placeholder="배우 이름"></div>
+   <div class="field"><label>여주/기타 배우</label><input id="fFemale" placeholder="배우 이름"></div>
+   <div class="field"><label>재미 평가 <span class="muted">(0.5~5점)</span></label>
+    <div class="star-picker" id="starPicker" role="group" aria-label="별점 선택">
+     <button type="button" data-star="1" aria-label="1점">★</button><button type="button" data-star="2" aria-label="2점">★</button><button type="button" data-star="3" aria-label="3점">★</button><button type="button" data-star="4" aria-label="4점">★</button><button type="button" data-star="5" aria-label="5점">★</button>
+    </div><div class="star-caption" id="starCaption">평가하지 않음</div><div class="rating-metric-note" id="legacyNote"></div><input id="fRating" type="hidden" value=""></div>
+   <div class="field full"><label>한줄평</label><textarea id="fEdit" rows="3" maxlength="300" placeholder="이 작품에 대한 감상이나 기억에 남는 장면을 한 줄로 남겨보세요."></textarea></div>
+  </div>
+  <div class="modal-actions"><button class="btn" id="deleteBtn" style="color:#a45d5d">삭제</button><div class="right-actions"><button class="btn" id="cancelBtn">취소</button><button class="btn primary" id="saveBtn">저장</button></div></div>
+ </div>
+</div>
+<script>
+const initialData=[{"id": 1, "title": "미미일소흔경성(영화)", "kind": "영화", "era": "", "male": "정백연", "female": "", "rating": 3, "edit": ""}, {"id": 2, "title": "신생", "kind": "드라마", "era": "", "male": "정백연", "female": "", "rating": 3, "edit": ""}, {"id": 3, "title": "여심리사", "kind": "드라마", "era": "", "male": "정백연", "female": "", "rating": 3, "edit": ""}, {"id": 4, "title": "강철삼림", "kind": "드라마", "era": "", "male": "정백연", "female": "", "rating": 3, "edit": ""}, {"id": 63, "title": "귀로", "kind": "드라마", "era": "", "male": "정백연", "female": "담송운", "rating": 5, "edit": ""}, {"id": 80, "title": "조춘청랑", "kind": "드라마", "era": "", "male": "정백연", "female": "손천", "rating": 3, "edit": ""}, {"id": 81, "title": "몬스터헌트(영화)", "kind": "영화", "era": "", "male": "정백연", "female": "-", "rating": 5, "edit": ""}, {"id": 82, "title": "먼훗날우리(영화)", "kind": "영화", "era": "", "male": "정백연", "female": "주동우", "rating": 5, "edit": ""}];
+const STORE_KEY='my_cdrama_archive_public_v2';
+let items=loadData(), editingId=null;
+function normalizeData(arr){return arr.map(x=>({...x,rating:(typeof x.rating==='number'?x.rating:(Number(x.rating)||''))}));}
+function loadData(){try{const x=localStorage.getItem(STORE_KEY);return x?normalizeData(JSON.parse(x)):normalizeData(initialData);}catch(e){return normalizeData(initialData);}}
+function saveData(){localStorage.setItem(STORE_KEY,JSON.stringify(items));renderAll();}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function pill(v){if(!v)return '<span class="muted">미분류</span>';let c=v==='추천'?'recommend':v==='노잼'?'nope':v==='현대극'?'modern':(v==='시대극'||v==='고장극')?'period':'normal';return `<span class="pill ${c}">${esc(v)}</span>`;}
+function stars(v){if(v===undefined||v===null||v==='')return '<span class="muted">미평가</span>';let n=Number(v);if(!Number.isFinite(n))return '<span class="muted">미평가</span>';let full=Math.floor(n),half=n-full;return `<span class="star-text" title="${n}점">${'★'.repeat(full)}${half?'½':''}</span> <span class="muted">${n.toFixed(1)}</span>`;}
+function setStar(v){document.getElementById('fRating').value=v===''?'':String(v);document.getElementById('starCaption').textContent=v===''?'평가하지 않음':`${Number(v).toFixed(1)}점`;document.querySelectorAll('#starPicker button').forEach(b=>{let n=Number(b.dataset.star);b.classList.toggle('on',Number(v)>=n-.5);b.textContent=Number(v)>=n-.5?'★':'☆';});}
+function matchesSearch(x,q){if(!q)return true;return [x.title,x.male,x.female,x.edit].some(v=>String(v||'').toLowerCase().includes(q));}
+function renderQuick(){let total=items.length,drama=items.filter(x=>x.kind==='드라마').length,film=items.filter(x=>x.kind==='영화').length,rec=items.filter(x=>x.rating==='추천').length;document.getElementById('quickStats').innerHTML=[['전체 작품',total,'등록된 시청 기록'],['드라마',drama,'드라마 작품'],['영화',film,'영화 작품'],['추천',rec,'추천 평가']].map(a=>`<div class="stat"><div class="label">${a[0]}</div><div class="value">${a[1]}</div><div class="sub">${a[2]}</div></div>`).join('');}
+function renderList(){let q=document.getElementById('listSearch').value.trim().toLowerCase(),kind=document.getElementById('kindFilter').value,era=document.getElementById('eraFilter').value,rating=document.getElementById('ratingFilter').value;let arr=items.filter(x=>matchesSearch(x,q)&&(!kind||x.kind===kind)&&(!era||x.era===era)&&(!rating||(rating==='unrated'?(!x.rating):Number(x.rating)===Number(rating))));document.getElementById('resultCount').textContent=`${arr.length}개 작품`;document.getElementById('listBody').innerHTML=arr.length?arr.map(x=>`<tr><td class="title-cell">${esc(x.title)}</td><td>${pill(x.kind)}</td><td>${pill(x.era)}</td><td>${esc(x.male)||'—'}</td><td>${esc(x.female)||'—'}</td><td>${stars(x.rating||x.legacyRating)}</td><td>${x.edit?esc(x.edit):'<span class="muted">—</span>'}</td><td><button class="rowbtn" data-edit="${x.id}">수정</button></td></tr>`).join(''):`<tr><td colspan="8" class="empty">조건에 맞는 작품이 없습니다.</td></tr>`;}
+function renderActor(){let q=document.getElementById('actorSearch').value.trim().toLowerCase();let arr=q?items.filter(x=>String(x.male||'').toLowerCase().includes(q)||String(x.female||'').toLowerCase().includes(q)):[];document.getElementById('actorName').textContent=q?document.getElementById('actorSearch').value.trim():'배우 이름을 입력하세요';document.getElementById('actorCount').textContent=q?`${arr.length}개 작품`:'';document.getElementById('actorBody').innerHTML=arr.length?arr.map(x=>{let parts=[];if(String(x.male||'').toLowerCase().includes(q))parts.push('남주 배우');if(String(x.female||'').toLowerCase().includes(q))parts.push('여주/기타 배우');return `<tr><td class="title-cell">${esc(x.title)}</td><td>${pill(x.kind)}</td><td>${pill(x.era)}</td><td>${parts.join(', ')}</td><td>${stars(x.rating||x.legacyRating)}</td><td>${x.edit?esc(x.edit):'—'}</td><td><button class="rowbtn" data-edit="${x.id}">수정</button></td></tr>`}).join(''):`<tr><td colspan="7" class="empty">${q?'검색 결과가 없습니다.':'배우 이름을 입력하면 작품 목록이 표시됩니다.'}</td></tr>`;}
+function metricHTML(labels){let max=Math.max(1,...labels.map(x=>x[1]));return labels.map(([name,n])=>`<div class="metric-row"><span>${name}</span><div class="bar"><span style="width:${n/max*100}%"></span></div><b>${n}</b></div>`).join('');}
+function renderStats(){let total=items.length;let count=k=>items.filter(x=>x.kind===k).length;let rated=items.filter(x=>Number(x.rating)>0);let avg=rated.length?(rated.reduce((a,x)=>a+Number(x.rating),0)/rated.length).toFixed(2):'—';let cards=[['전체 작품',total],['드라마',count('드라마')],['영화',count('영화')],['평균 별점',avg]];document.getElementById('statCards').innerHTML=cards.map(a=>`<div class="stat"><div class="label">${a[0]}</div><div class="value">${a[1]}</div></div>`).join('');let kinds=['드라마','영화','미분류'].map(k=>[k,k==='미분류'?items.filter(x=>!x.kind).length:count(k)]);let eras=['현대극','시대극','고장극','미분류'].map(k=>[k,k==='미분류'?items.filter(x=>!x.era).length:items.filter(x=>x.era===k).length]);let ratings=[5,4.5,4,3.5,3,2.5,2,1.5,1,.5].map(k=>[`${k}점`,items.filter(x=>Number(x.rating)===k).length]);ratings.push(['미평가',items.filter(x=>!x.rating).length]);document.getElementById('kindMetrics').innerHTML=metricHTML(kinds);document.getElementById('eraMetrics').innerHTML=metricHTML(eras);document.getElementById('ratingMetrics').innerHTML=metricHTML(ratings);renderRatingList();}
+function renderRatingList(){let r=document.getElementById('ratingListSelect').value;let arr=items.filter(x=>r===''?!x.rating:Number(x.rating)===Number(r));document.getElementById('ratingListBody').innerHTML=arr.length?arr.map(x=>`<tr><td>${esc(x.title)}</td><td>${stars(x.rating)}</td></tr>`).join(''):`<tr><td colspan="2" class="empty">해당 별점의 작품이 없습니다.</td></tr>`;}
+function renderAll(){renderQuick();renderList();renderActor();renderStats();}
+function showPage(p){['list','actor','stats'].forEach(k=>document.getElementById('page-'+k).classList.toggle('hidden',k!==p));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('pageTitle').textContent={list:'작품 목록',actor:'배우별 작품 검색',stats:'데이터 통계'}[p];}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+['listSearch','kindFilter','eraFilter','ratingFilter'].forEach(id=>document.getElementById(id).addEventListener('input',renderList));
+document.getElementById('actorSearchBtn').onclick=renderActor;document.getElementById('actorSearch').addEventListener('keydown',e=>{if(e.key==='Enter')renderActor();});
+document.getElementById('ratingListSelect').onchange=renderRatingList;
+function openModal(id=null){editingId=id;let x=id?items.find(z=>z.id===id):{};document.getElementById('modalTitle').textContent=id?'작품 정보 수정':'작품 추가';[['Title','title'],['Kind','kind'],['Era','era'],['Male','male'],['Female','female'],['Edit','edit']].forEach(([a,b])=>document.getElementById('f'+a).value=x?.[b]||'');setStar(x?.rating||'');document.getElementById('legacyNote').textContent=x?.legacyRating?`이전 평가: ${x.legacyRating} (별점으로 다시 평가할 수 있어요)`:'';document.getElementById('deleteBtn').style.visibility=id?'visible':'hidden';document.getElementById('modalBackdrop').classList.remove('hidden');}
+function closeModal(){document.getElementById('modalBackdrop').classList.add('hidden');}
+document.getElementById('addBtn').onclick=()=>openModal();document.getElementById('cancelBtn').onclick=closeModal;
+document.querySelectorAll('#starPicker button').forEach(b=>{b.addEventListener('click',e=>{let n=Number(b.dataset.star);let rect=b.getBoundingClientRect();let v=n-(e.clientX-rect.left<rect.width/2?.5:0);setStar(v);});});
+
+document.getElementById('saveBtn').onclick=()=>{let title=document.getElementById('fTitle').value.trim();if(!title){alert('작품명을 입력해 주세요.');return;}let x={title,kind:document.getElementById('fKind').value,era:document.getElementById('fEra').value,male:document.getElementById('fMale').value.trim(),female:document.getElementById('fFemale').value.trim(),rating:document.getElementById('fRating').value?Number(document.getElementById('fRating').value):'',edit:document.getElementById('fEdit').value.trim()};if(editingId){let i=items.findIndex(z=>z.id===editingId);items[i]={...items[i],...x};}else{x.id=Date.now();items.unshift(x);}saveData();closeModal();};
+document.getElementById('deleteBtn').onclick=()=>{if(editingId&&confirm('이 작품 기록을 삭제할까요?')){items=items.filter(x=>x.id!==editingId);saveData();closeModal();}};
+document.getElementById('listBody').addEventListener('click',e=>{let b=e.target.closest('[data-edit]');if(b)openModal(Number(b.dataset.edit));});
+document.getElementById('actorBody').addEventListener('click',e=>{let b=e.target.closest('[data-edit]');if(b)openModal(Number(b.dataset.edit));});
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-cdrama-archive-backup.json';a.click();URL.revokeObjectURL(a.href);};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d)||!confirm('현재 기록을 백업 파일의 데이터로 교체할까요?'))return;items=d;saveData();alert('백업 데이터를 불러왔습니다.');}catch(err){alert('백업 파일을 읽지 못했습니다.');}e.target.value='';};
+renderAll();
+</script>
+
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Service worker registration failed:", err));
+  });
+}
+</script>
+
+</body>
+</html>
